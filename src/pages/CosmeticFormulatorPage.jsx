@@ -467,11 +467,11 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+    <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 max-w-7xl mx-auto">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-200 pb-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Cosmetic Formulation Workspace</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Cosmetic Formulation Workspace</h1>
           <p className="text-xs text-slate-500">
             Phase-based formulation editor (Phase A-C, Cooling, Post-Addition), pH & Viscosity specs.
           </p>
@@ -480,7 +480,7 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
         {viewMode === 'editor' && activeVersion && (
           <button
             onClick={handleBackToList}
-            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-300 shadow-xs"
+            className="w-full sm:w-auto justify-center px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-300 shadow-xs"
           >
             <ArrowLeft className="w-4 h-4 text-slate-600" />
             <span>← Back to Formula List</span>
@@ -490,12 +490,12 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
 
       {/* VIEW MODE 1: Master Formulation Directory List */}
       {(viewMode === 'list' || !activeVersion) ? (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-6">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-6 space-y-4 sm:space-y-6">
           {/* Directory Header & Tabs */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 pb-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FolderOpen className="w-5 h-5 text-blue-600" />
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <FolderOpen className="w-5 h-5 text-blue-600 shrink-0" />
                 Cosmetic Master Formulation Directory
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -504,28 +504,28 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
             </div>
 
             {/* Approved vs Draft Tabs */}
-            <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-xs">
+            <div className="grid grid-cols-2 sm:flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-xs gap-1 w-full sm:w-auto">
               <button
                 onClick={() => setActiveTab('APPROVED')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeTab === 'APPROVED'
                     ? 'bg-emerald-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                 }`}
               >
-                <CheckCircle className="w-3.5 h-3.5" />
-                <span>Approved Formulations</span>
+                <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Approved</span>
               </button>
               <button
                 onClick={() => setActiveTab('DRAFT')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                   activeTab === 'DRAFT'
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                 }`}
               >
-                <FileText className="w-3.5 h-3.5" />
-                <span>Draft Revisions ({formulas.flatMap(f => (f.versions || []).filter(v => v.version_status !== 'APPROVED')).length})</span>
+                <FileText className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Drafts ({formulas.flatMap(f => (f.versions || []).filter(v => v.version_status !== 'APPROVED')).length})</span>
               </button>
             </div>
           </div>
@@ -603,17 +603,17 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
         /* VIEW MODE 2: Opened Formulation Editor Workspace */
         <>
           {/* Selected Formula Master Details Banner */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-3">
-                <div>
-                  <h2 className="text-base font-bold text-slate-900">{activeVersion.formula_name}</h2>
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-base font-bold text-slate-900 break-words">{activeVersion.formula_name}</h2>
                   <p className="text-xs text-slate-500">
                     {activeVersion.product_category || 'Cosmetic'} {activeVersion.product_subcategory ? `• ${activeVersion.product_subcategory}` : ''}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-mono shadow-xs" title="Unique Compounding Control Code">
                   {activeVersion.compounding_code || 'CP-0001'}
                 </span>
@@ -679,9 +679,9 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
           </div>
 
           {/* Percentage Counter Indicator Banner */}
-          <div className="bg-white p-4 rounded-xl flex items-center justify-between border border-slate-200 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl font-bold font-mono text-sm ${isValidPct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}`}>
+          <div className="bg-white p-3.5 sm:p-4 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-3 border border-slate-200 shadow-xs">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className={`px-2.5 py-2 rounded-xl font-bold font-mono text-xs sm:text-sm shrink-0 ${isValidPct ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}`}>
                 Total: {totalPct}%
               </div>
               <span className="text-xs text-slate-700 font-medium">
@@ -689,7 +689,7 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
               {activeVersion.version_status === 'DRAFT' && (
                 <>
                   <button onClick={async () => { const ok = await saveDraft(); if (ok) alert('Cosmetic draft saved successfully!'); }} disabled={saving} className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-300">

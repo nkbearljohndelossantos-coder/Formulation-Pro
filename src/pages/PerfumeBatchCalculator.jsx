@@ -692,14 +692,14 @@ export function PerfumeBatchCalculator({ setCurrentPage, setSelectedBatchId, ini
   const costPer100mlBottle = costPerGram * 85; // ~85 grams average perfume liquid weight per 100ml bottle
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl mx-auto font-sans">
+    <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 max-w-5xl mx-auto font-sans">
       {/* Header */}
       <div className="border-b border-slate-200 pb-4">
-        <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
-          <Calculator className="w-4 h-4 text-emerald-600" /> Dedicated Perfume Compounding Module
+        <div className="flex items-center gap-2 text-[11px] sm:text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1">
+          <Calculator className="w-4 h-4 text-emerald-600 shrink-0" /> Dedicated Perfume Compounding Module
         </div>
-        <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <Calculator className="w-5 h-5 text-emerald-700" /> Perfume Production Batch Sheet Calculator
+        <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+          <Calculator className="w-5 h-5 text-emerald-700 shrink-0" /> Perfume Production Batch Sheet Calculator
         </h1>
         <p className="text-xs text-slate-500">
           Scale approved perfume formulations (Brand & No-Brand) to target batch quantities matching the official Production Sheet standard.
@@ -707,9 +707,9 @@ export function PerfumeBatchCalculator({ setCurrentPage, setSelectedBatchId, ini
       </div>
 
       {/* Admin Dispatch Control Banner for Auto-Send to Operator Toggle */}
-      <div className="bg-slate-900 text-white p-4 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-slate-900 text-white p-3.5 sm:p-4 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-extrabold text-xs uppercase tracking-wider text-emerald-400">Admin Dispatch Control</span>
             <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full ${autoSendEnabled ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-slate-900'}`}>
               {autoSendEnabled ? '🟢 ON: Auto-Send Enabled' : '🔴 OFF: Print Only (No Auto-Send)'}
@@ -722,12 +722,12 @@ export function PerfumeBatchCalculator({ setCurrentPage, setSelectedBatchId, ini
           </p>
         </div>
 
-        <div className="flex items-center gap-2 bg-slate-800 p-1.5 rounded-xl border border-slate-700">
+        <div className="flex flex-wrap items-center gap-2 bg-slate-800 p-1.5 rounded-xl border border-slate-700 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => handleToggleAutoSend(false)}
             disabled={togglingSetting}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition ${
               !autoSendEnabled ? 'bg-amber-500 text-slate-900 shadow-xs' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -737,7 +737,7 @@ export function PerfumeBatchCalculator({ setCurrentPage, setSelectedBatchId, ini
             type="button"
             onClick={() => handleToggleAutoSend(true)}
             disabled={togglingSetting}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition ${
               autoSendEnabled ? 'bg-emerald-500 text-white shadow-xs' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -747,7 +747,7 @@ export function PerfumeBatchCalculator({ setCurrentPage, setSelectedBatchId, ini
       </div>
 
       {/* Scaling Form */}
-      <form onSubmit={runBatchScaling} className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+      <form onSubmit={runBatchScaling} className="bg-white p-3.5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 sm:space-y-6">
         <h3 className="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2 flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-emerald-600" /> Select Approved Perfume Formula & Target Batch Parameters
         </h3>

@@ -690,88 +690,88 @@ export function Sidebar({ currentPage, setCurrentPage }) {
       {/* ========================================================================= */}
       {/* 2. RESPONSIVE MOBILE NAVIGATION BAR (Fixed at bottom on mobile views) */}
       {/* ========================================================================= */}
-      <div className="fixed bottom-0 left-0 right-0 h-16 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 z-50 flex lg:hidden justify-around items-center px-2 select-none shadow-xl">
+      <div className="fixed bottom-0 left-0 right-0 min-h-16 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 z-50 flex lg:hidden items-center px-1 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] select-none shadow-xl">
         {isRequestor ? (
           <>
             <button
               onClick={() => handleMobileNav('sample-requests-list')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('sample-requests-list') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <FileText className="w-5 h-5" />
-              <span className="text-[9px] mt-1 truncate">Requests</span>
+              <FileText className="w-5 h-5 shrink-0" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Requests</span>
             </button>
             <button
               onClick={() => handleMobileNav('sample-request-form')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('sample-request-form') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <PlusCircle className="w-5 h-5 text-emerald-400" />
-              <span className="text-[9px] mt-1 truncate">New</span>
+              <PlusCircle className="w-5 h-5 shrink-0 text-emerald-400" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">New</span>
             </button>
             <button
               onClick={() => handleMobileNav('change-password')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('change-password') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <KeyRound className="w-5 h-5 text-amber-400" />
-              <span className="text-[9px] mt-1 truncate">Pass</span>
+              <KeyRound className="w-5 h-5 shrink-0 text-amber-400" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Pass</span>
             </button>
             <button
               onClick={logout}
-              className="flex flex-col items-center justify-center w-16 h-12 rounded-xl text-rose-400 hover:text-rose-300"
+              className="flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl text-rose-400 hover:text-rose-300"
             >
-              <LogOut className="w-5 h-5" />
-              <span className="text-[9px] mt-1 truncate">Logout</span>
+              <LogOut className="w-5 h-5 shrink-0" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Logout</span>
             </button>
           </>
         ) : isInventoryAccount ? (
           <>
             <button
               onClick={() => handleMobileNav('inventory')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('inventory') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Boxes className="w-5 h-5" />
-              <span className="text-[9px] mt-1 truncate">Inventory</span>
+              <Boxes className="w-5 h-5 shrink-0" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Inventory</span>
             </button>
             <button
               onClick={() => handleMobileNav('materials-list')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('materials-list') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <ListFilter className="w-5 h-5 text-emerald-400" />
-              <span className="text-[9px] mt-1 truncate">Materials</span>
+              <ListFilter className="w-5 h-5 shrink-0 text-emerald-400" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Materials</span>
             </button>
             <button
               onClick={() => handleMobileNav('create-material')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('create-material') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <PlusCircle className="w-5 h-5 text-purple-400" />
-              <span className="text-[9px] mt-1 truncate">New Mat</span>
+              <PlusCircle className="w-5 h-5 shrink-0 text-purple-400" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">New Mat</span>
             </button>
             <button
               onClick={() => handleMobileNav('change-password')}
-              className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('change-password') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <KeyRound className="w-5 h-5 text-amber-400" />
-              <span className="text-[9px] mt-1 truncate">Pass</span>
+              <KeyRound className="w-5 h-5 shrink-0 text-amber-400" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Pass</span>
             </button>
             <button
               onClick={logout}
-              className="flex flex-col items-center justify-center w-16 h-12 rounded-xl text-rose-400 hover:text-rose-300"
+              className="flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl text-rose-400 hover:text-rose-300"
             >
-              <LogOut className="w-5 h-5" />
-              <span className="text-[9px] mt-1 truncate">Logout</span>
+              <LogOut className="w-5 h-5 shrink-0" />
+              <span className="text-[10px] leading-tight mt-1 truncate max-w-full">Logout</span>
             </button>
           </>
         ) : (
@@ -779,29 +779,29 @@ export function Sidebar({ currentPage, setCurrentPage }) {
             {/* Tab 1: Home / Dashboard */}
             <button
               onClick={() => handleMobileNav(isOperator ? 'operator-dashboard' : 'dashboard')}
-              className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('dashboard') || isCurrent('operator-dashboard') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <LayoutDashboard className="w-5 h-5" />
-              <span className="text-[9px] mt-1 truncate">Dashboard</span>
+              <LayoutDashboard className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span className="text-[9px] leading-tight mt-1 truncate max-w-full">Home</span>
             </button>
 
             {/* Tab 2: Materials / QR Scanner */}
             <button
               onClick={() => handleMobileNav(isOperator ? 'operator-qr-scanner' : 'materials-list')}
-              className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('materials-list') || isCurrent('operator-qr-scanner') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              {isOperator ? <QrCode className="w-5 h-5" /> : <Boxes className="w-5 h-5" />}
-              <span className="text-[9px] mt-1 truncate">{isOperator ? 'Scan QR' : 'Materials'}</span>
+              {isOperator ? <QrCode className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> : <Boxes className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
+              <span className="text-[9px] leading-tight mt-1 truncate max-w-full">{isOperator ? 'Scan QR' : 'Materials'}</span>
             </button>
 
             {/* Tab 3: Formulations Workspace / Compounding Screen */}
             <button
               onClick={() => handleMobileNav(isOperator ? 'operator-compounding-screen' : (isPerfumeUser ? 'formulation-perfume-workspace' : 'formulation-cosmetic'))}
-              className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isOperator
                   ? (isCurrent('operator-compounding-screen') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200')
                   : isPerfumeUser
@@ -809,41 +809,41 @@ export function Sidebar({ currentPage, setCurrentPage }) {
                     : (isCurrent('formulation-cosmetic') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200')
               }`}
             >
-              {isOperator ? <Play className="w-5 h-5" /> : (isPerfumeUser ? <Sparkles className="w-5 h-5" /> : <FlaskConical className="w-5 h-5" />)}
-              <span className="text-[9px] mt-1 truncate">{isOperator ? 'Compounding' : (isPerfumeUser ? 'Perfume' : 'Cosmetic')}</span>
+              {isOperator ? <Play className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> : (isPerfumeUser ? <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> : <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />)}
+              <span className="text-[9px] leading-tight mt-1 truncate max-w-full">{isOperator ? 'Compound' : (isPerfumeUser ? 'Perfume' : 'Cosmetic')}</span>
             </button>
 
             {/* Tab 3b: Perfume Workspace (Quick Access for Admin/Formulator on Mobile) */}
             {!isOperator && !isPerfumeUser && (
               <button
                 onClick={() => handleMobileNav('formulation-perfume-workspace')}
-                className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
+                className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                   isCurrent('formulation-perfume-workspace') ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <Sparkles className="w-5 h-5" />
-                <span className="text-[9px] mt-1 truncate">Perfume</span>
+                <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                <span className="text-[9px] leading-tight mt-1 truncate max-w-full">Perfume</span>
               </button>
             )}
 
             {/* Tab 4: Production MES / History */}
             <button
               onClick={() => handleMobileNav(isOperator ? 'operator-history' : 'batch-calculator')}
-              className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
+              className={`flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl transition ${
                 isCurrent('batch-calculator') || isCurrent('operator-history') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              {isOperator ? <History className="w-5 h-5" /> : <Calculator className="w-5 h-5" />}
-              <span className="text-[9px] mt-1 truncate">{isOperator ? 'History' : 'Batch Math'}</span>
+              {isOperator ? <History className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" /> : <Calculator className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
+              <span className="text-[9px] leading-tight mt-1 truncate max-w-full">{isOperator ? 'History' : 'Batch'}</span>
             </button>
 
             {/* Tab 5: More Menu Button */}
             <button
               onClick={() => setMobileMoreOpen(true)}
-              className="flex flex-col items-center justify-center w-12 h-12 rounded-xl text-slate-400 hover:text-slate-200"
+              className="flex flex-col items-center justify-center flex-1 min-w-0 h-12 px-0.5 rounded-xl text-slate-400 hover:text-slate-200"
             >
-              <MoreHorizontal className="w-5 h-5" />
-              <span className="text-[9px] mt-1 truncate">More</span>
+              <MoreHorizontal className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+              <span className="text-[9px] leading-tight mt-1 truncate max-w-full">More</span>
             </button>
           </>
         )}
@@ -853,12 +853,12 @@ export function Sidebar({ currentPage, setCurrentPage }) {
       {/* 3. MOBILE MENU OVERLAY / BOTTOM DRAWER */}
       {/* ========================================================================= */}
       {mobileMoreOpen && (
-        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-55 flex flex-col justify-end lg:hidden transition-all duration-300">
+        <div className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[60] flex flex-col justify-end lg:hidden">
           {/* Backdrop Closer */}
           <div className="flex-1" onClick={() => setMobileMoreOpen(false)} />
 
           {/* Bottom Sheet Drawer */}
-          <div className="bg-slate-900 border-t border-slate-800 rounded-t-3xl max-h-[75vh] overflow-y-auto p-6 space-y-6 shadow-2xl flex flex-col">
+          <div className="bg-slate-900 border-t border-slate-700/80 rounded-t-3xl max-h-[85dvh] overflow-y-auto p-4 sm:p-6 pb-8 space-y-5 shadow-2xl flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-3">
@@ -884,7 +884,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
                 <>
                   <button
                     onClick={() => handleMobileNav('inventory')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <Boxes className="w-6 h-6 text-blue-400 mb-2" />
                     <span className="text-xs font-semibold">Inventory</span>
@@ -892,7 +892,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('materials-list')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <ListFilter className="w-6 h-6 text-emerald-400 mb-2" />
                     <span className="text-xs font-semibold">Material List</span>
@@ -900,7 +900,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('material-logbook')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <BookOpen className="w-6 h-6 text-indigo-400 mb-2" />
                     <span className="text-xs font-semibold">Material Logbook</span>
@@ -908,7 +908,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('inventory-costing')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <DollarSign className="w-6 h-6 text-emerald-400 mb-2" />
                     <span className="text-xs font-semibold">Costing</span>
@@ -916,7 +916,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('create-material')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <PlusCircle className="w-6 h-6 text-purple-400 mb-2" />
                     <span className="text-xs font-semibold">New Material</span>
@@ -924,7 +924,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('change-password')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <KeyRound className="w-6 h-6 text-amber-400 mb-2" />
                     <span className="text-xs font-semibold">Password</span>
@@ -938,7 +938,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
                       className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition ${
                         isCurrent('formulation-cosmetic')
                           ? 'bg-blue-950/60 text-blue-300 border-blue-500/50'
-                          : 'bg-slate-850 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
+                          : 'bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
                       }`}
                     >
                       <FlaskConical className="w-6 h-6 text-blue-400 mb-2" />
@@ -951,7 +951,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
                     className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition ${
                       isCurrent('formulation-perfume-workspace')
                         ? 'bg-amber-950/60 text-amber-300 border-amber-500/50'
-                        : 'bg-slate-850 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
+                        : 'bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
                     }`}
                   >
                     <Sparkles className="w-6 h-6 text-amber-400 mb-2" />
@@ -960,7 +960,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('create-formula')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <PlusCircle className="w-6 h-6 text-blue-400 mb-2" />
                     <span className="text-xs font-semibold">New Formula</span>
@@ -968,7 +968,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('formula-versions')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <History className="w-6 h-6 text-indigo-400 mb-2" />
                     <span className="text-xs font-semibold">Versions Log</span>
@@ -976,7 +976,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('formula-comparison')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <GitCompare className="w-6 h-6 text-amber-400 mb-2" />
                     <span className="text-xs font-semibold">Comparison</span>
@@ -984,7 +984,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('create-material')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <PlusCircle className="w-6 h-6 text-emerald-400 mb-2" />
                     <span className="text-xs font-semibold">New Material</span>
@@ -992,7 +992,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('payable-approvals')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <CheckCircle2 className="w-6 h-6 text-emerald-400 mb-2" />
                     <span className="text-xs font-semibold">Payable Approvals</span>
@@ -1000,7 +1000,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('qc-inspection')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <ShieldCheck className="w-6 h-6 text-emerald-500 mb-2" />
                     <span className="text-xs font-semibold">QC Hub</span>
@@ -1008,7 +1008,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('reports')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <FileSpreadsheet className="w-6 h-6 text-blue-500 mb-2" />
                     <span className="text-xs font-semibold">Reports</span>
@@ -1016,7 +1016,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('users-roles')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <Users className="w-6 h-6 text-purple-400 mb-2" />
                     <span className="text-xs font-semibold">Users & Roles</span>
@@ -1024,7 +1024,7 @@ export function Sidebar({ currentPage, setCurrentPage }) {
 
                   <button
                     onClick={() => handleMobileNav('settings')}
-                    className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
+                    className="flex flex-col items-center justify-center p-4 bg-slate-800/80 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"
                   >
                     <Settings className="w-6 h-6 text-slate-400 mb-2" />
                     <span className="text-xs font-semibold">Settings</span>

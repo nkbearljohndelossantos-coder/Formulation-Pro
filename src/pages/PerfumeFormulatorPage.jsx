@@ -870,23 +870,23 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
   };
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto font-sans text-slate-900">
+    <div className="p-3 sm:p-6 space-y-4 sm:space-y-6 max-w-7xl mx-auto font-sans text-slate-900">
       {/* Top Header (Matches Cosmetic Workspace Header) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-slate-200 pb-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-amber-500" /> Perfume Formulation Workspace
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-amber-500 shrink-0" /> Perfume Formulation Workspace
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Phase-based perfume formulation editor (Phase A: Base/Solvents, Phase B: Fragrance Premix, Phase C: Fixatives), Maceration & Aging specs.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {viewMode === 'editor' && activeVersion ? (
             <button
               onClick={handleBackToList}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-300 shadow-xs"
+              className="w-full sm:w-auto justify-center px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition flex items-center gap-2 border border-slate-300 shadow-xs"
             >
               <ArrowLeft className="w-4 h-4 text-slate-600" />
               <span>← Back to Formula List</span>
@@ -894,7 +894,7 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
           ) : (
             <button
               onClick={() => setIsCreateModalOpen(true)}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs"
+              className="w-full sm:w-auto justify-center px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-2 shadow-xs"
             >
               <Plus className="w-4 h-4" />
               <span>+ Create New Perfume Formula</span>
@@ -905,12 +905,12 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
 
       {/* VIEW MODE 1: Master Perfume Formulation Directory List */}
       {(viewMode === 'list' || !activeVersion) ? (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-6">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-3.5 sm:p-6 space-y-4 sm:space-y-6">
           {/* Directory Header & Filters */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 border-b border-slate-100 pb-4">
             <div>
-              <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FolderOpen className="w-5 h-5 text-amber-600" />
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <FolderOpen className="w-5 h-5 text-amber-600 shrink-0" />
                 Perfume Master Formulation Directory
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -919,52 +919,52 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
             </div>
 
             {/* Approved vs Draft Tabs */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-3">
               {/* Brand vs No-Brand Sub-filter */}
-              <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+              <div className="grid grid-cols-3 sm:flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] sm:text-xs font-semibold gap-1">
                 <button
                   onClick={() => setBrandFilter('ALL')}
-                  className={`px-3 py-1 rounded-lg transition ${brandFilter === 'ALL' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'}`}
+                  className={`px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg transition text-center ${brandFilter === 'ALL' ? 'bg-white text-slate-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'}`}
                 >
-                  All Perfumes
+                  All
                 </button>
                 <button
                   onClick={() => setBrandFilter('Perfume Brand')}
-                  className={`px-3 py-1 rounded-lg transition ${brandFilter === 'Perfume Brand' ? 'bg-white text-amber-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'}`}
+                  className={`px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg transition text-center ${brandFilter === 'Perfume Brand' ? 'bg-white text-amber-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'}`}
                 >
                   Brand
                 </button>
                 <button
                   onClick={() => setBrandFilter('Perfume No-Brand')}
-                  className={`px-3 py-1 rounded-lg transition ${brandFilter === 'Perfume No-Brand' ? 'bg-white text-purple-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'}`}
+                  className={`px-2 sm:px-3 py-1.5 sm:py-1 rounded-lg transition text-center ${brandFilter === 'Perfume No-Brand' ? 'bg-white text-purple-900 shadow-xs font-bold' : 'text-slate-600 hover:text-slate-900'}`}
                 >
                   No-Brand
                 </button>
               </div>
 
               {/* Status Tab Group */}
-              <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-xs">
+              <div className="grid grid-cols-2 sm:flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-xs gap-1">
                 <button
                   onClick={() => setActiveTab('APPROVED')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                     activeTab === 'APPROVED'
                       ? 'bg-emerald-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                   }`}
                 >
-                  <CheckCircle className="w-3.5 h-3.5" />
-                  <span>Approved Perfumes</span>
+                  <CheckCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Approved</span>
                 </button>
                 <button
                   onClick={() => setActiveTab('DRAFT')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
+                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                     activeTab === 'DRAFT'
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
                   }`}
                 >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Draft Revisions ({formulas.flatMap(f => (f.versions || []).filter(v => v.version_status !== 'APPROVED')).length})</span>
+                  <FileText className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">Drafts ({formulas.flatMap(f => (f.versions || []).filter(v => v.version_status !== 'APPROVED')).length})</span>
                 </button>
               </div>
             </div>
@@ -1067,20 +1067,20 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
         /* VIEW MODE 2: Opened Perfume Formulation Editor Workspace (Matches Cosmetics) */
         <>
           {/* Selected Formula Master Details Banner */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div className="flex items-center gap-3">
-                <div>
-                  <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-amber-500" />
-                    {activeVersion.formula_name}
+          <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="min-w-0">
+                  <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
+                    <span className="break-words">{activeVersion.formula_name}</span>
                   </h2>
                   <p className="text-xs text-slate-500">
                     {activeVersion.product_category || 'Perfume'} {activeVersion.product_subcategory ? `• ${activeVersion.product_subcategory}` : ''}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span className="text-xs font-bold px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-mono shadow-xs" title="Unique Compounding Control Code">
                   {activeVersion.compounding_code || 'CP-PRF-0001'}
                 </span>
@@ -1146,10 +1146,10 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
           </div>
 
           {/* Percentage Counter Indicator Banner */}
-          <div className="bg-white p-4 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-3 border border-slate-200 shadow-xs">
-            <div className="flex items-center gap-3">
-              <div className={`p-2.5 rounded-xl font-bold font-mono text-sm flex items-center gap-2 ${isValidPct ? 'bg-emerald-50 text-emerald-900 border border-emerald-300' : 'bg-rose-50 text-rose-900 border border-rose-300'}`}>
-                {isValidPct ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <ShieldAlert className="w-4 h-4 text-rose-600" />}
+          <div className="bg-white p-3.5 sm:p-4 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-3 border border-slate-200 shadow-xs">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className={`px-2.5 py-2 rounded-xl font-bold font-mono text-xs sm:text-sm flex items-center gap-1.5 shrink-0 ${isValidPct ? 'bg-emerald-50 text-emerald-900 border border-emerald-300' : 'bg-rose-50 text-rose-900 border border-rose-300'}`}>
+                {isValidPct ? <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" /> : <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />}
                 Total: {totalPct}%
               </div>
               <span className="text-xs text-slate-700 font-medium">
@@ -1169,15 +1169,15 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
               {activeVersion.version_status === 'DRAFT' && (
                 <>
                   {/* Quick Preset Ratios Dropdown */}
-                  <div className="relative">
+                  <div className="relative w-full sm:w-auto">
                     <select
                       onChange={e => e.target.value && handleLoadPresetTemplate(e.target.value)}
                       defaultValue=""
-                      className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded-lg text-xs font-bold border border-slate-300 shadow-2xs"
+                      className="w-full sm:w-auto max-w-full px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded-lg text-xs font-bold border border-slate-300 shadow-2xs"
                     >
                       <option value="" disabled>Load Standard Template...</option>
                       <option value="brand-without-water">Brand (Without Water: 80% Ethyl)</option>
@@ -1522,8 +1522,8 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
 
       {/* Edit Perfume Formula Details Modal */}
       {isEditModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl border border-slate-200 text-xs">
+        <div className="fixed inset-0 z-[70] bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-xl border border-slate-200 text-xs">
             <div className="flex justify-between items-center border-b border-slate-100 pb-3">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <Edit3 className="w-4 h-4 text-amber-500" />
@@ -1539,8 +1539,8 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
             </div>
 
             <div className="space-y-3">
-              <div className="grid grid-cols-3 gap-3">
-                <div className="col-span-1">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-1">
                   <label className="block text-slate-700 font-bold mb-1">Formula Code</label>
                   <input
                     type="text"
@@ -1549,7 +1549,7 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
                     className="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 font-mono font-bold text-slate-900 focus:bg-white focus:border-amber-600"
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <label className="block text-slate-700 font-bold mb-1">Formula Name *</label>
                   <input
                     type="text"
@@ -1686,8 +1686,8 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
 
       {/* Create New Perfume Formula Modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <form onSubmit={handleCreateNewFormula} className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl border border-slate-200 text-xs">
+        <div className="fixed inset-0 z-[70] bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <form onSubmit={handleCreateNewFormula} className="bg-white rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-xl border border-slate-200 text-xs">
             <div className="flex justify-between items-center border-b border-slate-100 pb-3">
               <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" /> Create New Perfume Formulation

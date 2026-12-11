@@ -65,19 +65,19 @@ export function DashboardPage({ setCurrentPage }) {
   }, [isPerfumeUser]);
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-3 sm:p-6 space-y-4 sm:space-y-6">
       {/* Hero Welcome */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Formulation Command Center</h1>
+          <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Formulation Command Center</h1>
           <p className="text-xs text-slate-500 mt-1">
             Real-time management for {isPerfumeUser ? 'Perfume' : 'Cosmetic'} Formulations and Production Compounding MES.
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <button
             onClick={() => setCurrentPage('create-formula')}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-xs transition-all flex items-center gap-2 shadow-xs"
+            className="w-full sm:w-auto justify-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold text-xs transition-all flex items-center gap-2 shadow-xs"
           >
             <FlaskConical className="w-4 h-4" /> Create New Formula
           </button>
