@@ -60,11 +60,11 @@ const PERFUME_PRESETS = [
     category: 'Perfume Brand',
     brandType: 'Brand Core',
     items: [
-      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', percentage: '80.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
-      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
-      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', percentage: '14.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
-      { name: 'Peg-40', code: 'MAT-PEG40', percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
-      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
+      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', matchTerms: ['ethyl alcohol', 'ethanol', 'ethyl'], percentage: '80.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
+      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', matchTerms: ['procol', 'propylene glycol'], percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
+      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', matchTerms: ['parfum', 'fragrance oil', 'fragrance'], percentage: '14.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
+      { name: 'Peg-40', code: 'MAT-PEG40', matchTerms: ['peg-40', 'peg 40', 'peg40'], percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
+      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', matchTerms: ['fixative', 'glucam p-20', 'glucam'], percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
     ],
   },
   {
@@ -73,12 +73,12 @@ const PERFUME_PRESETS = [
     category: 'Perfume Brand',
     brandType: 'Brand Core',
     items: [
-      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', percentage: '68.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
-      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
-      { name: 'Deionized Water', code: 'MAT-WATER', percentage: '12.00', phase_name: 'Phase A', role: 'Diluent / Solvent', cost: '0.01' },
-      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', percentage: '14.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
-      { name: 'Peg-40', code: 'MAT-PEG40', percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
-      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
+      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', matchTerms: ['ethyl alcohol', 'ethanol', 'ethyl'], percentage: '68.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
+      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', matchTerms: ['procol', 'propylene glycol'], percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
+      { name: 'Deionized Water', code: 'MAT-WATER', matchTerms: ['deionized water', 'distilled water', 'purified water', 'water'], percentage: '12.00', phase_name: 'Phase A', role: 'Diluent / Solvent', cost: '0.01' },
+      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', matchTerms: ['parfum', 'fragrance oil', 'fragrance'], percentage: '14.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
+      { name: 'Peg-40', code: 'MAT-PEG40', matchTerms: ['peg-40', 'peg 40', 'peg40'], percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
+      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', matchTerms: ['fixative', 'glucam p-20', 'glucam'], percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
     ],
   },
   {
@@ -87,11 +87,11 @@ const PERFUME_PRESETS = [
     category: 'Perfume No-Brand',
     brandType: 'No Brand',
     items: [
-      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', percentage: '85.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
-      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
-      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', percentage: '9.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
-      { name: 'Peg-40', code: 'MAT-PEG40', percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
-      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost_g: 0.95 },
+      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', matchTerms: ['ethyl alcohol', 'ethanol', 'ethyl'], percentage: '85.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
+      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', matchTerms: ['procol', 'propylene glycol'], percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
+      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', matchTerms: ['parfum', 'fragrance oil', 'fragrance'], percentage: '9.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
+      { name: 'Peg-40', code: 'MAT-PEG40', matchTerms: ['peg-40', 'peg 40', 'peg40'], percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
+      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', matchTerms: ['fixative', 'glucam p-20', 'glucam'], percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
     ],
   },
   {
@@ -100,15 +100,38 @@ const PERFUME_PRESETS = [
     category: 'Perfume No-Brand',
     brandType: 'No Brand',
     items: [
-      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', percentage: '68.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
-      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
-      { name: 'Deionized Water', code: 'MAT-WATER', percentage: '12.00', phase_name: 'Phase A', role: 'Diluent / Solvent', cost: '0.01' },
-      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', percentage: '14.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
-      { name: 'Peg-40', code: 'MAT-PEG40', percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
-      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
+      { name: 'Ethyl Alcohol', code: 'MAT-ETHYL', matchTerms: ['ethyl alcohol', 'ethanol', 'ethyl'], percentage: '68.00', phase_name: 'Phase A', role: 'Solvent / Base', cost: '0.12' },
+      { name: 'Procol (Propylene Glycol)', code: 'MAT-PROCOL', matchTerms: ['procol', 'propylene glycol'], percentage: '3.00', phase_name: 'Phase A', role: 'Humectant', cost: '0.25' },
+      { name: 'Deionized Water', code: 'MAT-WATER', matchTerms: ['deionized water', 'distilled water', 'purified water', 'water'], percentage: '12.00', phase_name: 'Phase A', role: 'Diluent / Solvent', cost: '0.01' },
+      { name: 'Parfum / Fragrance Oil', code: 'MAT-PARFUM', matchTerms: ['parfum', 'fragrance oil', 'fragrance'], percentage: '14.00', phase_name: 'Phase B', role: 'Fragrance Concentrate', cost: '1.85' },
+      { name: 'Peg-40', code: 'MAT-PEG40', matchTerms: ['peg-40', 'peg 40', 'peg40'], percentage: '1.00', phase_name: 'Phase B', role: 'Solubilizer', cost: '0.45' },
+      { name: 'Fixative (Glucam P-20)', code: 'MAT-FIXATIVE', matchTerms: ['fixative', 'glucam p-20', 'glucam'], percentage: '2.00', phase_name: 'Phase C', role: 'Odor Fixative', cost: '0.95' },
     ],
   },
 ];
+
+function matchPresetMaterial(item, availableMaterials = []) {
+  if (!Array.isArray(availableMaterials) || availableMaterials.length === 0) return null;
+  const codeLower = String(item.code || '').trim().toLowerCase();
+  const nameLower = String(item.name || '').trim().toLowerCase();
+
+  // 1. Exact code match
+  const exactCode = availableMaterials.find(m => String(m.code || '').trim().toLowerCase() === codeLower);
+  if (exactCode) return exactCode;
+
+  // 2. Exact name match
+  const exactName = availableMaterials.find(m => String(m.name || '').trim().toLowerCase() === nameLower);
+  if (exactName) return exactName;
+
+  // 3. Synonym / keyword match (most specific term first)
+  const terms = (item.matchTerms || [nameLower.split(' ')[0]]).filter(Boolean);
+  for (const term of terms) {
+    const t = term.toLowerCase();
+    const matched = availableMaterials.find(m => String(m.name || '').toLowerCase().includes(t));
+    if (matched) return matched;
+  }
+  return null;
+}
 
 export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaultBrandFilter = 'ALL', onNavigateToBatch, onSelectVersion }) {
   const { user } = useAuth();
@@ -287,14 +310,9 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
             return `Phase ${String.fromCharCode(65 + Math.min(idx, 7))}`;
           };
 
-          const seenLoaded = new Set();
           const loadedMats = [];
           (d.data.materials || []).forEach((m, idx) => {
             const pName = normalizePhase(m.phase_name, idx);
-            const mId = m.material_id || m.id || m.material_code;
-            const uKey = `${pName}_${mId}`;
-            if (seenLoaded.has(uKey)) return;
-            seenLoaded.add(uKey);
 
             loadedMats.push({
               material_id: m.material_id,
@@ -323,20 +341,24 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
           };
           loadedMats.sort((a, b) => getPhaseRank(a.phase_name) - getPhaseRank(b.phase_name));
 
-          // Fallback to standard preset if empty
+          // Fallback to standard preset if empty (never fabricate fake material IDs)
           if (loadedMats.length === 0) {
-            setMaterials(PERFUME_PRESETS[0].items.map((it, idx) => ({
-              material_id: idx + 1,
-              material_code_snapshot: it.code,
-              material_name_snapshot: it.name,
-              uom_snapshot: 'g',
-              raw_uom: 'g',
-              percentage: it.percentage,
-              function_name: it.role,
-              phase_name: it.phase_name,
-              cost: it.cost,
-              addition_order: idx + 1,
-            })));
+            setMaterials(PERFUME_PRESETS[0].items.map((it, idx) => {
+              const matchedMat = matchPresetMaterial(it, availableMaterials);
+              return {
+                material_id: matchedMat ? matchedMat.id : '',
+                material_code_snapshot: matchedMat?.code || it.code,
+                material_name_snapshot: matchedMat?.name || it.name,
+                uom_snapshot: 'g',
+                raw_uom: matchedMat?.uom || 'g',
+                percentage: it.percentage,
+                function_name: it.role,
+                phase_name: it.phase_name,
+                cost: matchedMat?.cost || it.cost || '0.00',
+                addition_order: idx + 1,
+                _presetItem: it,
+              };
+            }));
           } else {
             setMaterials(loadedMats);
           }
@@ -346,6 +368,43 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
           }
         }
       });
+  };
+
+  // Auto-resolve any unlinked preset placeholder rows once availableMaterials loads
+  useEffect(() => {
+    if (availableMaterials.length === 0) return;
+    setMaterials(prev => {
+      let changed = false;
+      const next = prev.map(m => {
+        if (!m.material_id && m._presetItem) {
+          const matchedMat = matchPresetMaterial(m._presetItem, availableMaterials);
+          if (matchedMat) {
+            changed = true;
+            return {
+              ...m,
+              material_id: matchedMat.id,
+              material_code_snapshot: matchedMat.code,
+              material_name_snapshot: matchedMat.name,
+              raw_uom: matchedMat.uom || 'g',
+              cost: matchedMat.cost || m.cost || '0.00',
+            };
+          }
+        }
+        return m;
+      });
+      return changed ? next : prev;
+    });
+  }, [availableMaterials]);
+
+  const getUnlinkedMaterials = (rows = materials) => {
+    return (rows || []).filter(m => {
+      const mId = Number(m.material_id);
+      if (!Number.isFinite(mId) || mId <= 0) return true;
+      if (availableMaterials.length > 0 && !availableMaterials.some(mat => Number(mat.id) === mId)) {
+        return true;
+      }
+      return false;
+    });
   };
 
   const getCostPerGram = (m) => {
@@ -366,19 +425,19 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
   const isReadOnly = activeVersion && (activeVersion.version_status === 'APPROVED' || activeVersion.version_status === 'SUPERSEDED' || activeVersion.version_status === 'LOCKED');
 
   const addLine = (phaseName = 'Phase A') => {
-    const mat = availableMaterials[0] || { id: 1, code: 'MAT-001', name: 'Material', uom: 'g', cost: '0.00' };
+    const mat = availableMaterials[0];
     setMaterials([
       ...materials,
       {
-        material_id: mat.id,
-        material_code_snapshot: mat.code,
-        material_name_snapshot: mat.name,
+        material_id: mat ? mat.id : '',
+        material_code_snapshot: mat ? mat.code : '',
+        material_name_snapshot: mat ? mat.name : '',
         uom_snapshot: 'g',
-        raw_uom: mat.uom || 'g',
+        raw_uom: mat?.uom || 'g',
         percentage: '0.00',
         function_name: 'Ingredient',
         phase_name: phaseName,
-        cost: mat.cost || '0.00',
+        cost: mat?.cost || '0.00',
         addition_order: materials.length + 1,
       },
     ]);
@@ -392,17 +451,21 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
   const handleMaterialChange = (idx, field, val) => {
     const next = [...materials];
     if (field === 'material_id') {
-      const mat = availableMaterials.find(m => m.id === Number(val));
+      const mat = availableMaterials.find(m => Number(m.id) === Number(val));
       if (mat) {
-        next[idx].material_id = mat.id;
-        next[idx].material_code_snapshot = mat.code;
-        next[idx].material_name_snapshot = mat.name;
-        next[idx].uom_snapshot = 'g';
-        next[idx].raw_uom = mat.uom || 'g';
-        next[idx].cost = mat.cost || '0.00';
+        next[idx] = {
+          ...next[idx],
+          material_id: mat.id,
+          material_code_snapshot: mat.code,
+          material_name_snapshot: mat.name,
+          uom_snapshot: 'g',
+          raw_uom: mat.uom || 'g',
+          cost: mat.cost || '0.00',
+          _presetItem: undefined,
+        };
       }
     } else {
-      next[idx][field] = val;
+      next[idx] = { ...next[idx], [field]: val };
     }
     setMaterials(next);
   };
@@ -430,14 +493,13 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
     const preset = PERFUME_PRESETS.find(p => p.id === presetId);
     if (!preset) return;
 
+    const unmatchedNames = [];
     const loaded = preset.items.map((it, idx) => {
-      let matchedMat = availableMaterials.find(m =>
-        m.code.toLowerCase() === it.code.toLowerCase() ||
-        m.name.toLowerCase().includes(it.name.toLowerCase().split(' ')[0])
-      );
+      const matchedMat = matchPresetMaterial(it, availableMaterials);
+      if (!matchedMat) unmatchedNames.push(`${it.name} (${it.percentage}%)`);
 
       return {
-        material_id: matchedMat?.id || idx + 1,
+        material_id: matchedMat ? matchedMat.id : '',
         material_code_snapshot: matchedMat?.code || it.code,
         material_name_snapshot: matchedMat?.name || it.name,
         uom_snapshot: 'g',
@@ -447,14 +509,26 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
         phase_name: it.phase_name,
         cost: matchedMat?.cost || it.cost || '0.00',
         addition_order: idx + 1,
+        _presetItem: it,
       };
     });
 
     setMaterials(loaded);
+    if (unmatchedNames.length > 0) {
+      alert(
+        `Template loaded, but the following preset ingredient(s) were not found in your Raw Materials library:\n\n• ${unmatchedNames.join('\n• ')}\n\nPlease select matching raw materials from the dropdown before saving or submitting.`
+      );
+    }
   };
 
   const saveDraft = () => {
     if (!selectedVersionId || saving) return Promise.resolve(false);
+    const unlinked = getUnlinkedMaterials(materials);
+    if (unlinked.length > 0) {
+      const names = unlinked.map(m => `${m.material_name_snapshot || 'Unnamed Material'} (${m.percentage || 0}%)`).join(', ');
+      alert(`Save Blocked: Please select a valid Raw Material from the dropdown for: ${names}`);
+      return Promise.resolve(false);
+    }
     setSaving(true);
     return apiFetch(`/api/v1/formulas/versions/${selectedVersionId}`, {
       method: 'PUT',
@@ -667,6 +741,12 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
         alert('Workflow Submission Blocked: Please add perfume composition materials summing to 100.00%.');
         return;
       }
+      const unlinked = getUnlinkedMaterials(materials);
+      if (unlinked.length > 0) {
+        const names = unlinked.map(m => `${m.material_name_snapshot || 'Unnamed Material'} (${m.percentage || 0}%)`).join(', ');
+        alert(`Workflow Submission Blocked: The following ingredient(s) are not linked to a valid Raw Material in the database: ${names}. Please select a valid material from the dropdown first.`);
+        return;
+      }
       if (!isValidPct) {
         alert(`Workflow Submission Blocked: Total formula percentage is ${totalPct}%. Total must equal 100.00% before approval.`);
         return;
@@ -742,25 +822,41 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
       const isNoBrand = (newFormulaData.category || '').toLowerCase().includes('no-brand');
       const preset = PERFUME_PRESETS.find(p => p.id === (isNoBrand ? 'nobrand-without-water' : 'brand-without-water')) || PERFUME_PRESETS[0];
 
-      const initialMaterials = preset.items.map((it, idx) => ({
-        material_id: idx + 1,
-        material_code_snapshot: it.code,
-        material_name_snapshot: it.name,
-        percentage: it.percentage,
-        addition_order: idx + 1,
-        phase_name: it.phase_name,
-        role: it.role,
-      }));
-
-      await apiFetch(`/api/v1/formulas/versions/${versionId}`, {
-        method: 'PUT',
-        body: JSON.stringify({
-          materials: initialMaterials,
-          targetBatchSize: newFormulaData.targetBatchSize,
-          targetBatchUom: newFormulaData.targetBatchUom,
-          categoryDetails: perfumeDetails,
-        }),
+      const initialMaterials = preset.items.map((it, idx) => {
+        const matchedMat = matchPresetMaterial(it, availableMaterials);
+        return {
+          material_id: matchedMat ? matchedMat.id : null,
+          material_code_snapshot: matchedMat?.code || it.code,
+          material_name_snapshot: matchedMat?.name || it.name,
+          percentage: it.percentage,
+          addition_order: idx + 1,
+          phase_name: it.phase_name,
+          role: it.role,
+        };
       });
+
+      const allMatched = initialMaterials.every(m => Number.isFinite(Number(m.material_id)) && Number(m.material_id) > 0);
+      if (allMatched) {
+        await apiFetch(`/api/v1/formulas/versions/${versionId}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            materials: initialMaterials,
+            targetBatchSize: newFormulaData.targetBatchSize,
+            targetBatchUom: newFormulaData.targetBatchUom,
+            categoryDetails: perfumeDetails,
+          }),
+        });
+      } else {
+        // Only update batch size/specs so loadVersion populates the editable preset with unmatched rows clearly highlighted
+        await apiFetch(`/api/v1/formulas/versions/${versionId}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            targetBatchSize: newFormulaData.targetBatchSize,
+            targetBatchUom: newFormulaData.targetBatchUom,
+            categoryDetails: perfumeDetails,
+          }),
+        });
+      }
 
       setIsCreateModalOpen(false);
       await fetchFormulas();
@@ -1217,8 +1313,11 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
                     const reqWeightGrams = (pct / 100) * batchSizeG;
                     const lineCost = reqWeightGrams * unitCostG;
 
+                    const mIdNum = Number(m.material_id);
+                    const isUnlinkedMaterial = !Number.isFinite(mIdNum) || mIdNum <= 0 || (availableMaterials.length > 0 && !availableMaterials.some(mat => Number(mat.id) === mIdNum));
+
                     return (
-                      <tr key={idx} className="hover:bg-slate-50">
+                      <tr key={idx} className={isUnlinkedMaterial && !isReadOnly ? 'bg-amber-50/70 hover:bg-amber-50' : 'hover:bg-slate-50'}>
                         <td className="p-3">
                           {isReadOnly ? (
                             <span className="font-semibold text-slate-900">{m.phase_name}</span>
@@ -1243,20 +1342,23 @@ export function PerfumeFormulatorPage({ setCurrentPage, initialVersionId, defaul
                           {isReadOnly ? (
                             <span className="font-medium text-slate-900">{m.material_name_snapshot}</span>
                           ) : (
-                            <SearchableSelect
-                              value={m.material_id}
-                              onChange={(val) => handleMaterialChange(idx, 'material_id', val)}
-                              options={
-                                !availableMaterials.some(mat => mat.id === m.material_id) && m.material_name_snapshot
-                                  ? [{ id: m.material_id, name: m.material_name_snapshot, code: m.material_code_snapshot }, ...availableMaterials]
-                                  : availableMaterials
-                              }
-                              getOptionValue={(mat) => mat.id}
-                              getOptionLabel={(mat) => mat.name}
-                              placeholder="-- Select Material / Ingredient --"
-                              searchPlaceholder="Type to search perfume raw material..."
-                              widthClass="w-full min-w-[280px]"
-                            />
+                            <div className="space-y-1">
+                              <SearchableSelect
+                                value={isUnlinkedMaterial ? '' : m.material_id}
+                                onChange={(val) => handleMaterialChange(idx, 'material_id', val)}
+                                options={availableMaterials}
+                                getOptionValue={(mat) => mat.id}
+                                getOptionLabel={(mat) => mat.name}
+                                placeholder={m.material_name_snapshot ? `-- Select material for: ${m.material_name_snapshot} --` : '-- Select Material / Ingredient --'}
+                                searchPlaceholder="Type to search perfume raw material..."
+                                widthClass="w-full min-w-[280px]"
+                              />
+                              {isUnlinkedMaterial && (
+                                <p className="text-[11px] text-amber-800 font-semibold">
+                                  ⚠️ &ldquo;{m.material_name_snapshot || 'Ingredient'}&rdquo; not linked to a Raw Material — please select one from the list.
+                                </p>
+                              )}
+                            </div>
                           )}
                         </td>
                         <td className="p-3 text-right font-mono text-slate-600 font-semibold">

@@ -802,12 +802,29 @@ export function Sidebar({ currentPage, setCurrentPage }) {
             <button
               onClick={() => handleMobileNav(isOperator ? 'operator-compounding-screen' : (isPerfumeUser ? 'formulation-perfume-workspace' : 'formulation-cosmetic'))}
               className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
-                isCurrent('formulation-cosmetic') || isCurrent('formulation-perfume-workspace') || isCurrent('operator-compounding-screen') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                isOperator
+                  ? (isCurrent('operator-compounding-screen') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200')
+                  : isPerfumeUser
+                    ? (isCurrent('formulation-perfume-workspace') ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200')
+                    : (isCurrent('formulation-cosmetic') ? 'text-blue-400 font-bold' : 'text-slate-400 hover:text-slate-200')
               }`}
             >
-              {isOperator ? <Play className="w-5 h-5" /> : <FlaskConical className="w-5 h-5" />}
-              <span className="text-[9px] mt-1 truncate">{isOperator ? 'Compounding' : 'Workspace'}</span>
+              {isOperator ? <Play className="w-5 h-5" /> : (isPerfumeUser ? <Sparkles className="w-5 h-5" /> : <FlaskConical className="w-5 h-5" />)}
+              <span className="text-[9px] mt-1 truncate">{isOperator ? 'Compounding' : (isPerfumeUser ? 'Perfume' : 'Cosmetic')}</span>
             </button>
+
+            {/* Tab 3b: Perfume Workspace (Quick Access for Admin/Formulator on Mobile) */}
+            {!isOperator && !isPerfumeUser && (
+              <button
+                onClick={() => handleMobileNav('formulation-perfume-workspace')}
+                className={`flex flex-col items-center justify-center w-12 h-12 rounded-xl transition ${
+                  isCurrent('formulation-perfume-workspace') ? 'text-amber-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Sparkles className="w-5 h-5" />
+                <span className="text-[9px] mt-1 truncate">Perfume</span>
+              </button>
+            )}
 
             {/* Tab 4: Production MES / History */}
             <button
@@ -915,6 +932,32 @@ export function Sidebar({ currentPage, setCurrentPage }) {
                 </>
               ) : !isOperator && (
                 <>
+                  {!isPerfumeUser && (
+                    <button
+                      onClick={() => handleMobileNav('formulation-cosmetic')}
+                      className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition ${
+                        isCurrent('formulation-cosmetic')
+                          ? 'bg-blue-950/60 text-blue-300 border-blue-500/50'
+                          : 'bg-slate-850 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
+                      }`}
+                    >
+                      <FlaskConical className="w-6 h-6 text-blue-400 mb-2" />
+                      <span className="text-xs font-semibold">Cosmetic Workspace</span>
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => handleMobileNav('formulation-perfume-workspace')}
+                    className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition ${
+                      isCurrent('formulation-perfume-workspace')
+                        ? 'bg-amber-950/60 text-amber-300 border-amber-500/50'
+                        : 'bg-slate-850 hover:bg-slate-800 text-slate-300 hover:text-white border-slate-800'
+                    }`}
+                  >
+                    <Sparkles className="w-6 h-6 text-amber-400 mb-2" />
+                    <span className="text-xs font-semibold">Perfume Workspace</span>
+                  </button>
+
                   <button
                     onClick={() => handleMobileNav('create-formula')}
                     className="flex flex-col items-center justify-center p-4 bg-slate-850 hover:bg-slate-800 rounded-2xl text-slate-300 hover:text-white border border-slate-800 transition"

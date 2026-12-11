@@ -169,19 +169,14 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
             return `Phase ${String.fromCharCode(65 + Math.min(idx, 7))}`;
           };
 
-          const seenLoaded = new Set();
           const loadedMats = [];
           (d.data.materials || []).forEach((m, idx) => {
             const pName = normalizePhase(m.phase_name, idx);
-            const mId = m.material_id || m.id || m.material_code;
-            const uKey = `${pName}_${mId}`;
-            if (seenLoaded.has(uKey)) return;
-            seenLoaded.add(uKey);
 
             loadedMats.push({
               material_id: m.material_id,
-              material_code_snapshot: m.material_code,
-              material_name_snapshot: m.material_name,
+              material_code_snapshot: m.material_code || m.material_code_snapshot,
+              material_name_snapshot: m.material_name || m.material_name_snapshot,
               uom_snapshot: 'g',
               raw_uom: m.material_uom || m.uom || m.default_uom || 'g',
               percentage: String(m.percentage || '0.00'),
@@ -215,20 +210,31 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
   const totalPct = totalPctNum.toFixed(2);
   const isValidPct = Math.abs(totalPctNum - 100) <= 0.01;
 
+  const getUnlinkedMaterials = (rows = materials) => {
+    return (rows || []).filter(m => {
+      const mId = Number(m.material_id);
+      if (!Number.isFinite(mId) || mId <= 0) return true;
+      if (availableMaterials.length > 0 && !availableMaterials.some(mat => Number(mat.id) === mId)) {
+        return true;
+      }
+      return false;
+    });
+  };
+
   const addLine = (phaseName = 'Phase A') => {
-    const mat = availableMaterials[0] || { id: 1, code: 'MAT-001', name: 'Material', uom: 'g', cost: '0.00' };
+    const mat = availableMaterials[0];
     setMaterials([
       ...materials,
       {
-        material_id: mat.id,
-        material_code_snapshot: mat.code,
-        material_name_snapshot: mat.name,
+        material_id: mat ? mat.id : '',
+        material_code_snapshot: mat ? mat.code : '',
+        material_name_snapshot: mat ? mat.name : '',
         uom_snapshot: 'g',
-        raw_uom: mat.uom || 'g',
+        raw_uom: mat?.uom || 'g',
         percentage: '0.00',
         function_name: 'Solvent Base',
         phase_name: phaseName,
-        cost: mat.cost || '0.00',
+        cost: mat?.cost || '0.00',
         addition_order: materials.length + 1,
       },
     ]);
@@ -244,23 +250,32 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
   const handleMaterialChange = (idx, field, val) => {
     const next = [...materials];
     if (field === 'material_id') {
-      const mat = availableMaterials.find(m => m.id === Number(val));
+      const mat = availableMaterials.find(m => Number(m.id) === Number(val));
       if (mat) {
-        next[idx].material_id = mat.id;
-        next[idx].material_code_snapshot = mat.code;
-        next[idx].material_name_snapshot = mat.name;
-        next[idx].uom_snapshot = 'g';
-        next[idx].raw_uom = mat.uom || 'g';
-        next[idx].cost = mat.cost || '0.00';
+        next[idx] = {
+          ...next[idx],
+          material_id: mat.id,
+          material_code_snapshot: mat.code,
+          material_name_snapshot: mat.name,
+          uom_snapshot: 'g',
+          raw_uom: mat.uom || 'g',
+          cost: mat.cost || '0.00',
+        };
       }
     } else {
-      next[idx][field] = val;
+      next[idx] = { ...next[idx], [field]: val };
     }
     setMaterials(next);
   };
 
   const saveDraft = () => {
     if (!selectedVersionId || saving) return Promise.resolve(false);
+    const unlinked = getUnlinkedMaterials(materials);
+    if (unlinked.length > 0) {
+      const names = unlinked.map(m => `${m.material_name_snapshot || 'Unnamed Material'} (${m.percentage || 0}%)`).join(', ');
+      alert(`Save Blocked: Please select a valid Raw Material from the dropdown for: ${names}`);
+      return Promise.resolve(false);
+    }
     setSaving(true);
     return apiFetch(`/api/v1/formulas/versions/${selectedVersionId}`, {
       method: 'PUT',
@@ -394,6 +409,12 @@ export function CosmeticFormulatorPage({ setCurrentPage, initialVersionId, onCle
     if (action === 'SUBMIT' || action === 'ENDORSE' || action === 'APPROVE') {
       if (!materials || materials.length === 0) {
         alert('Workflow Submission Blocked: Please add composition materials summing to 100.00% before submitting for review.');
+        return;
+      }
+      const unlinked = getUnlinkedMaterials(materials);
+      if (unlinked.length > 0) {
+        const names = unlinked.map(m => `${m.material_name_snapshot || 'Unnamed Material'} (${m.percentage || 0}%)`).join(', ');
+        alert(`Workflow Submission Blocked: Please select a valid Raw Material from the dropdown for: ${names}`);
         return;
       }
       if (!isValidPct) {

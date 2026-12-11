@@ -379,53 +379,78 @@ router.put('/versions/:versionId', authenticateToken, async (req, res) => {
         }
       }
 
-      // 2. Fetch unit costs for materials to compute line costs
-      const materialIds = (materials || []).map(m => m.material_id || m.id).filter(Boolean);
-      const rawMaterials = await trx('materials').whereIn('id', materialIds);
-      const materialCostMap = {};
-      rawMaterials.forEach(m => {
-        const uom = String(m.uom || 'g').trim().toLowerCase();
-        const c = new Decimal(m.cost || '0');
-        const costPerG = (uom === 'kg') ? c.div(1000) : c;
-        materialCostMap[m.id] = costPerG;
-      });
+      // 2. Fetch and validate materials & unit costs to compute line costs
+      const batchSizeDec = new Decimal(targetBatchSize || target_batch_size || version.target_batch_size || '100.000000');
 
-      const batchSizeDec = new Decimal(version.target_batch_size || '100.000000');
+      if (Array.isArray(materials)) {
+        const materialIds = materials.map(m => Number(m.material_id || m.id)).filter(id => Number.isFinite(id) && id > 0);
+        const rawMaterials = materialIds.length > 0 ? await trx('materials').whereIn('id', materialIds) : [];
+        const materialById = new Map();
+        const materialCostMap = {};
 
-      // 3. Clear existing material composition rows
-      await trx('formula_version_materials').where({ version_id: versionId }).del();
+        const registerMaterial = (m) => {
+          materialById.set(Number(m.id), m);
+          const uom = String(m.uom || 'g').trim().toLowerCase();
+          const c = new Decimal(m.cost || '0');
+          materialCostMap[Number(m.id)] = (uom === 'kg') ? c.div(1000) : c;
+        };
+        rawMaterials.forEach(registerMaterial);
 
-      // 4. Insert resolved composition rows
-      if (Array.isArray(materials) && materials.length > 0) {
-        const seenMatKeys = new Set();
+        // If any submitted row has a missing or non-existent material_id, try resolving by code/name snapshot
+        const hasUnresolved = materials.some(m => !materialById.has(Number(m.material_id || m.id)));
+        let allMaterialsCache = null;
+        if (hasUnresolved && materials.length > 0) {
+          allMaterialsCache = await trx('materials').select('id', 'code', 'name', 'uom', 'cost');
+          allMaterialsCache.forEach(registerMaterial);
+        }
+
+        const resolveMaterialRecord = (m) => {
+          const directId = Number(m.material_id || m.id);
+          if (Number.isFinite(directId) && materialById.has(directId)) {
+            return materialById.get(directId);
+          }
+          if (!allMaterialsCache) return null;
+          const codeSnap = String(m.material_code_snapshot || m.material_code || m.code || '').trim().toLowerCase();
+          const nameSnap = String(m.material_name_snapshot || m.material_name || m.name || '').trim().toLowerCase();
+          return allMaterialsCache.find(rm =>
+            (codeSnap && String(rm.code || '').trim().toLowerCase() === codeSnap) ||
+            (nameSnap && String(rm.name || '').trim().toLowerCase() === nameSnap)
+          ) || null;
+        };
+
+        const parseNum = (val) => {
+          if (val === undefined || val === null) return null;
+          const cleanStr = String(val).trim();
+          if (cleanStr === '') return null;
+          const parsed = Number(cleanStr);
+          return isNaN(parsed) ? null : parsed;
+        };
+
+        const unresolvedLabels = [];
         const insertMats = [];
-        materials.forEach((m, idx) => {
-          const mId = m.material_id || m.id;
-          const pName = normalizePhaseName(m.phase_name);
-          const uKey = `${pName}_${mId}`;
-          if (seenMatKeys.has(uKey)) return;
-          seenMatKeys.add(uKey);
 
+        materials.forEach((m, idx) => {
+          const resolvedMat = resolveMaterialRecord(m);
+          if (!resolvedMat) {
+            const label = m.material_name_snapshot || m.material_name || m.name || `Row #${idx + 1}`;
+            unresolvedLabels.push(`${label} (${m.percentage ?? 0}%)`);
+            return;
+          }
+
+          const mId = Number(resolvedMat.id);
+          const pName = normalizePhaseName(m.phase_name);
           const pId = phaseMap[m.phase_name] || phaseMap[pName] || null;
           const pctDec = new Decimal(m.percentage || '0');
           const costPerG = materialCostMap[mId] || new Decimal(0);
           const reqWeight = pctDec.div(100).times(batchSizeDec);
           const lineCost = reqWeight.times(costPerG);
 
-          const parseNum = (val) => {
-            if (val === undefined || val === null) return null;
-            const cleanStr = String(val).trim();
-            if (cleanStr === '') return null;
-            const parsed = Number(cleanStr);
-            return isNaN(parsed) ? null : parsed;
-          };
-
           insertMats.push({
             version_id: versionId,
             phase_id: pId,
             material_id: mId,
-            material_code_snapshot: m.material_code_snapshot || m.material_code || m.code || 'MAT',
-            material_name_snapshot: m.material_name_snapshot || m.material_name || m.name || 'Material',
+            material_code_snapshot: m.material_code_snapshot || m.material_code || m.code || resolvedMat.code || 'MAT',
+            material_name_snapshot: m.material_name_snapshot || m.material_name || m.name || resolvedMat.name || 'Material',
             uom_snapshot: 'g',
             percentage: pctDec.toFixed(6),
             calculated_quantity: reqWeight.toFixed(6),
@@ -438,15 +463,38 @@ router.put('/versions/:versionId', authenticateToken, async (req, res) => {
           });
         });
 
+        if (unresolvedLabels.length > 0) {
+          const validationErr = new Error(
+            `Cannot save formula: the following ingredient(s) are not linked to a valid raw material in the database: ${unresolvedLabels.join(', ')}. Please select a valid raw material from the dropdown.`
+          );
+          validationErr.status = 422;
+          throw validationErr;
+        }
+
+        // 3. Clear existing material composition rows
+        await trx('formula_version_materials').where({ version_id: versionId }).del();
+
+        // 4. Insert all resolved composition rows (never silently drop rows)
         for (const matRow of insertMats) {
           try {
             await trx('formula_version_materials').insert(matRow);
           } catch (err) {
-            // Fallback for legacy DB tables with unique constraint: insert without constraint block
-            await trx.raw(
-              'INSERT INTO formula_version_materials (version_id, phase_id, material_id, material_code_snapshot, material_name_snapshot, uom_snapshot, percentage, calculated_quantity, addition_order, function_name, line_cost) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-              [matRow.version_id, matRow.phase_id, matRow.material_id, matRow.material_code_snapshot, matRow.material_name_snapshot, matRow.uom_snapshot, matRow.percentage, matRow.calculated_quantity, matRow.addition_order, matRow.function_name, matRow.line_cost]
-            ).catch(() => {});
+            const msg = String(err?.message || '');
+            const isUnknownColumn = err?.code === 'ER_BAD_FIELD_ERROR' || /unknown column|no such column/i.test(msg);
+            if (isUnknownColumn) {
+              await trx.raw(
+                'INSERT INTO formula_version_materials (version_id, phase_id, material_id, material_code_snapshot, material_name_snapshot, uom_snapshot, percentage, calculated_quantity, addition_order, function_name, line_cost) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [matRow.version_id, matRow.phase_id, matRow.material_id, matRow.material_code_snapshot, matRow.material_name_snapshot, matRow.uom_snapshot, matRow.percentage, matRow.calculated_quantity, matRow.addition_order, matRow.function_name, matRow.line_cost]
+              );
+            } else if (err?.code === 'ER_DUP_ENTRY' || /unique constraint|duplicate entry/i.test(msg)) {
+              const dupErr = new Error(
+                `Duplicate material "${matRow.material_name_snapshot}" in the same phase was blocked by a database index. Please combine duplicate lines in the same phase or run latest DB migrations.`
+              );
+              dupErr.status = 422;
+              throw dupErr;
+            } else {
+              throw err;
+            }
           }
         }
       }
@@ -541,7 +589,7 @@ router.put('/versions/:versionId', authenticateToken, async (req, res) => {
     });
   } catch (err) {
     console.error('Error updating formula version:', err);
-    return res.status(500).json({ success: false, message: err.message || 'Database operation failed', error: err.message });
+    return res.status(err.status || 500).json({ success: false, message: err.message || 'Database operation failed', error: err.message });
   }
 });
 
